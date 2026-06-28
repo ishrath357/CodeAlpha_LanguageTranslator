@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Language Translator</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="top-bar">
+
+<h1><i class="fa-solid fa-language"></i> AI Language Translator</h1>
+
+</div>
+
+<form method="POST" id="translateForm">
+
+<div class="text-section">
+
+<textarea
+id="inputText"
+name="text"
+placeholder="Enter text..."
+required>{{ input_text }}</textarea>
+
+<div class="text-tools">
+
+<span id="charCount">0 Characters</span>
+
+<div class="tool-buttons">
+
+<button type="button" id="voiceBtn">
+
+<i class="fa-solid fa-microphone"></i>
+
+</button>
+
+<button type="button" id="clearBtn">
+
+<i class="fa-solid fa-trash"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="language-box">
+
+<div class="lang">
+
+<label>From</label>
+
+<select id="source" name="source">
+
+<option value="auto">Detect Language</option>
+
+{% for name, code in languages.items() %}
+
+<option value="{{ code }}"
+{% if code==selected_source %}selected{% endif %}>
+
+{{ name.title() }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="swap">
+
+<button type="button" id="swapBtn">
+
+<i class="fa-solid fa-right-left"></i>
+
+</button>
+
+</div>
+
+<div class="lang">
+
+<label>To</label>
+
+<select id="target" name="target">
+
+{% for name, code in languages.items() %}
+
+<option value="{{ code }}"
+{% if code==selected_target %}selected{% endif %}>
+
+{{ name.title() }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+</div>
+
+<button id="translateBtn">
+
+<i class="fa-solid fa-language"></i>
+
+Translate
+
+</button>
+
+<div id="loading">
+
+<i class="fa-solid fa-spinner fa-spin"></i>
+
+Translating...
+
+</div>
+
+</form>
+
+{% if translated_text %}
+
+<div class="result">
+
+<div class="result-header">
+
+<h2>Translated Text</h2>
+
+<div>
+
+<button type="button" id="copyBtn">
+
+<i class="fa-solid fa-copy"></i>
+
+</button>
+
+<button type="button" id="speakBtn">
+
+<i class="fa-solid fa-volume-high"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<textarea
+id="outputText"
+readonly>{{ translated_text }}</textarea>
+
+</div>
+
+{% endif %}
+
+<div class="history">
+
+<h3>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+Recent Translations
+
+</h3>
+
+<ul id="historyList">
+
+</ul>
+
+</div>
+
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
