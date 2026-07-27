@@ -76,4 +76,3 @@ Translate text between different languages with voice support.
 
 Ishrath
 
-CodeAlpha Artificial Intelligence Internship
